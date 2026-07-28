@@ -15,6 +15,11 @@ cover missing or upgrade-eligible episodes, force-grabs the best candidate
 via the Sonarr API, and tells episodeskiparr exactly which episodes to keep
 so the rest of the pack gets discarded.
 
+> **Note:** Sonarr's own season-pack handling is being reworked upstream
+> ([Sonarr/Sonarr#7975](https://github.com/Sonarr/Sonarr/pull/7975)). Once
+> that ships in Sonarr v5, packgrabbarr's core workaround may no longer be
+> necessary.
+
 ## How it fits in the pipeline
 
 packgrabbarr **requires a running
@@ -23,9 +28,9 @@ reachable at `EPISODESKIPARR_URL`.
 
 ```
 packgrabbarr ─▶ Sonarr (force-grab via API) ─▶ episodeskiparr ─▶ qBittorrent
-                                                       │
-                                                       ▼
-                                        Sonarr import ─▶ Decluttarr
+                                                                 │
+                                                                 ▼
+                                                                 Sonarr import ─▶ Decluttarr
 ```
 
 [Decluttarr](https://github.com/ManiMatter/decluttarr) isn't called
@@ -111,4 +116,3 @@ it via `healthcheck.py`. Keep `HEARTBEAT_MAX_AGE` at roughly 2× `INTERVAL`.
 - [Sonarr](https://github.com/Sonarr/Sonarr)
 - [qBittorrent](https://github.com/qbittorrent/qBittorrent)
 - [Decluttarr](https://github.com/ManiMatter/decluttarr)
-- [autobrr](https://github.com/autobrr/autobrr)
