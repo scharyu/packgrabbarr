@@ -73,7 +73,7 @@ All configuration is via environment variables:
 ```yaml
 services:
   packgrabbarr:
-    build: .
+    image: ghcr.io/scharyu/packgrabbarr:latest
     container_name: packgrabbarr
     restart: unless-stopped
     depends_on:
@@ -89,6 +89,10 @@ services:
 Copy `.env.example` to `.env` and fill in your real values — `.env` is
 git-ignored. On first run, try `DRY_RUN=true` and `RUN_ONCE=true` to see
 what packgrabbarr *would* grab before enabling it for real.
+
+Prebuilt images are published to GHCR for `linux/amd64` and `linux/arm64`
+on every push to `main` (`:latest`) and on version tags (`:X.Y.Z`, `:X.Y`).
+To build from source instead, replace `image:` with `build: .`.
 
 ## Operational notes
 
